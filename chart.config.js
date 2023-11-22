@@ -1,3 +1,3 @@
 export default {
-    chartsColors: ['#029C2C' , 'yellow', 'blue']
+    chartsColors: ['#9258FE' , 'yellow', 'blue', 'red'],
   };

@@ -3,7 +3,7 @@
       <table>
         <tbody>
           <tr>
-            <th v-for="name in labels" :key="name">{{ name }}</th>
+            <th v-for="nameLabel in labels" :key="nameLabel">{{ nameLabel }}</th>
           </tr>
           <tr v-for="(column, value) in data" :key="id">
             <td>{{ value }}</td>
