@@ -1,9 +1,8 @@
 <template>
   <div>
-    <canvas ref="lineChart" height="500px" width="1000px"></canvas>
+    <canvas ref="lineChart" style="width: 100%; height: 450px;" ></canvas>
   </div>
 </template>
-
 <script>
 import Chart from 'chart.js/auto';
 import chartConfig from '/chart.config.js';
@@ -33,6 +32,7 @@ export default {
         fill: false,
         pointBackgroundColor: chartConfig.chartsColors[index % chartConfig.chartsColors.length],
         tension: 0.28,
+        pointHoverRadius: 10,
       }));
 
       const chartData = {
@@ -42,6 +42,7 @@ export default {
 
       const options = {
         responsive: false,
+        
         scales: {
           x: {
             type: 'category',

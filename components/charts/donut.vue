@@ -1,10 +1,10 @@
 <template>
     <div>
-      <canvas ref="donutChart"></canvas>
+      <canvas ref="donutChart" ></canvas>
     </div>
-  </template>
+</template>
   
-  <script>
+<script>
   import Chart from 'chart.js/auto';
   import chartConfig  from '/chart.config.js';
   
@@ -33,19 +33,18 @@
               {
                 data: this.chartData,
                 backgroundColor: chartConfig.chartsColors,
-               
+                borderColor: "#030712",
               },
             ],
             options: {
-              responsive: true,
-              maintainAspectRatio: false,
+              responsive: false,
             }
           },
         });
       },
     },
   };
-  </script>
+</script>
   
   
   
