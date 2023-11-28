@@ -1,6 +1,6 @@
 <template>
     <div>
-      <Table :data="datosTabla" :labels="['a', 'b', 'c' , 'pepito' , 'e' , 'f' , 'g'] "/>
+      <Table :data="datosTabla" :labels="['a', 'b', 'c' , 'd' , 'e' , 'f' , 'g'] "/>
     </div>
   </template>
   
@@ -24,4 +24,3 @@
     },
   };
   </script>
-  

@@ -7,7 +7,6 @@
 @import url('./package.css');
 @import url('./variable.css');
 
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
