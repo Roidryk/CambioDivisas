@@ -1,0 +1,12 @@
+{
+    "lineChartDataList":[
+        { "label": "Primera Línea", "data": [10, 20, 30, 40, 50] },
+        { "label": "Segunda Línea", "data": [50, 40, 30, 20, 10] },
+        { "label": "Tercera Línea", "data": [30, 10, 50, 20, 40] },
+        { "label": "Cuarta Línea", "data": [300, 26, 42, 100, 1] }
+    ],
+    "chartLabels":[
+        "01/01/2023", "02/01/2023", "03/01/2023", "04/01/2023", "05/01/2023", "06/01/2023", "07/01/2023"
+    ]
+
+}
