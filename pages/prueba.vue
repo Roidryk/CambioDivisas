@@ -1,46 +1,55 @@
 <template>
-  <div class="lg:grid lg:grid-cols-3 lg:gap-4">
-    <div class="lg:col-start-1 lg:col-end-3 p-4 mb-4 lg:mb-0">
-      TAbla de 7 dias
-    </div>
-    <div class="lg:col-start-3 lg:col-end-4 p-4 mb-4 lg:mb-0">
+  <title title="PRUEBA"/>
+  <div class="grid grid-cols-3">
+    <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
+      <p class="text-xl font-bold">TABLA 7 DIAS</p>
+    </panel>
+
+    <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
       <DonutChart :chartLabels="['a', 'b', 'c']" :chartData="['10', '20', '50']"/>
-    </div>
-    <div class="lg:col-span-3 p-4">
-      <LineChart :chartDataList="lineChartDataList" :chartLabels="['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre']"/>
-    </div>
+    </panel>
+    
+    <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4">
+      <LineChart :chartDataList="jsonData.lineChartDataList" :chartLabels="jsonData.chartLabels"/>
+    </panel>
   </div>
 </template>
 
 <script>
 import DonutChart from '/components/charts/donut.vue';
 import LineChart from '/components/charts/lineChart.vue';
+import jsonData from '../data.json';
+import panel from "/components/general/panel.vue";
+import title from "/components/general/title.vue";
+
 
 export default {
   components: {
     DonutChart,
     LineChart,
+    panel,
+    title,
   },
   data() {
-      return {
-        lineChartDataList: [
-          { label: 'Primera Línea', data: [10, 20, 30, 40, 50] },
-          { label: 'Segunda Línea', data: [50, 40, 30, 20, 10] },
-          { label: 'Tercera Línea', data: [30, 10, 50, 20, 40] },
-          { label: 'Cuarta Línea', data: [300, 26, 42, 100, 1] },
-        ],
-      };
-    },
+    return {
+      jsonData: jsonData,
+    };
+  },
 }
-
 </script>
 
+<!-- data: json=[
+{
+  date=1/1/2023,
+  btc={
+    quantity=1.2
+    valueEUR300,
 
+  },
+  ETH={
+    quantity=1.2
+    valueEUR231,
 
-<style scoped>
-div{
-height: 500px;
-color: black;
-}
+  },
+}  -->
 
-</style>
