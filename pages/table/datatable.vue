@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { DatatableColumn, DatatableData, TwButton, TwDatatableServer } from "vue3-tailwind";
+import type { DatatableColumn, DatatableData, TwButton, TwDatatableServer } from "vue3-tailwind";
 
 const data = ref({
   column: [
