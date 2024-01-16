@@ -16,7 +16,7 @@
         <template v-if="column.field in data">
           {{ data[column.field] }}
         </template>
-        <template v-else-if="column.field.startsWith('1-1-23')">
+        <template v-else-if="column.field">
           {{ data[column.field] }}
         </template>
         <template v-else-if="column.field === 'action'">
@@ -54,18 +54,26 @@
 <script setup lang="ts">
 import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
-import { defineProps } from 'vue';
 
 const props = defineProps(['content', 'labels']);
 const { content, labels } = props;
 
 const data = ref({
-  column: labels.map((label, index) => ({
-    label,
-    field: `day_${index + 1}`,
-    width: "400px",
-    sortable: true,
-  })),
+  column: [
+    {
+      label: "Nombre",
+      field: "name",
+      width: "400px",
+      sortable: true,
+    },
+    ...labels.map((label, index) => ({
+      label,
+      field: `day_${index + 1}`,
+      width: "400px",
+      sortable: true,
+    })),
+  ],
+  
   data: [],
   limit: 5,
   search: "",
