@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useToast, TwFeather, TwToast } from "vue3-tailwind";
+import title from "@/components/general/title.vue";
 const { toasts } = useToast();
 const cookieDark = useCookie('dark-mode')
 </script>
@@ -19,6 +20,7 @@ const cookieDark = useCookie('dark-mode')
             class="w-full md:w-[calc(100%-8rem)] lg:w-[calc(100%-16rem)] sm:rounded-l-none"
           >
             <div class="p-4 bg-gray-100 dark:bg-gray-900 h-full rounded-3xl">
+              <title header="PRUEBA" /> 
               <h1>Autentico Titulo</h1>
               <slot />
             </div>
