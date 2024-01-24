@@ -29,8 +29,8 @@ export default {
   };
 </script>
 
-=======
-    <div>
+<!-- ======= 
+   <div>
       <DataTable :content="datosTabla" :labels="labels" />
     </div>
   </template>
@@ -61,4 +61,4 @@ export default {
   <style scoped>
   
   </style>
->>>>>>> f7d1bd001cc6c6bc3c3ac798d9ea760d235adae4
+>>>>>>> f7d1bd001cc6c6bc3c3ac798d9ea760d235adae4  -->
