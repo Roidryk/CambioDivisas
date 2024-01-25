@@ -21,7 +21,7 @@ import LineChart from '/components/charts/lineChart.vue';
 import jsonData from '../data.json';
 import panel from "/components/general/panel.vue";
 import title from "/components/general/title.vue";
-import table from "/components/general/title.vue"; 
+import weekTable from '~/components/pages/index/weekTable.vue';
 
 export default {
   components: {

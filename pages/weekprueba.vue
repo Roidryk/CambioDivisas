@@ -1,5 +1,5 @@
 <template>
-<<<<<<< HEAD
+<!-- <<<<<<< HEAD
   <div>
     <DataTable :content="datosTabla" :labels="labels" />
   </div>
@@ -27,9 +27,9 @@ export default {
       };
     },
   };
-</script>
+</script> -->
 
-=======
+
     <div>
       <DataTable :content="datosTabla" :labels="labels" />
     </div>
@@ -61,4 +61,4 @@ export default {
   <style scoped>
   
   </style>
->>>>>>> f7d1bd001cc6c6bc3c3ac798d9ea760d235adae4
+
