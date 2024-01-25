@@ -37,7 +37,7 @@ import { ref, onMounted } from "vue";
 
 const props = defineProps(['content', 'labels']);
 const { content, labels } = props;
-const VARIABLE_NAME = "variable_";
+// data, columns, config
 
 function transformData(content: string | any[]) {
   
