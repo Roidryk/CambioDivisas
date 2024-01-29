@@ -1,15 +1,38 @@
 <template>
-  <GenericTable labels="" content=""/>
+  <div>
+    <GenericTable :content="content" :labels="labels" :setting="data.setting"></GenericTable>
+  </div>
 </template>
 
 <script setup lang="ts">
-
+import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
 
 
 const props = defineProps(['content', 'labels']);
 const { content, labels } = props;
+const VARIABLE_NAME = "variable_";
 
+function transformData(content: string | any[]) {
+  
+  let result = [];
+
+  for (let i = 0; i < content.length; i++) {
+
+    let obj = {
+      labels: "VARIABLE_NAME=" + (i + 1) 
+    };
+
+    for (let j = 0; j < content[i].length; j++) {
+
+      obj["variable_" + (j + 1)] = content[i][j];
+    }
+    result.push(obj);
+  }
+  return result;
+}
+
+let resultTransformed = transformData(content);
 
 const data = ref({
   column: [
@@ -20,8 +43,8 @@ const data = ref({
       sortable: true,
     })),
   ],
-  //exchange, cryptoactivo,fechas(7dias)
   
+  setting:{
   data: [],
   limit: 5,
   search: "",
@@ -29,7 +52,7 @@ const data = ref({
   sortBy: "status",
   sortType: "asc",
   setting: {
-    checkbox: false,
+    checkbox: true,
     limitOption: [
       {
         label: "5",
@@ -52,8 +75,13 @@ const data = ref({
         value: 200,
       },
     ],
-  },
+   },
+}
 });
+
+
+
+  
 
 const datatableHook = (arg: any) => {
   arg();
