@@ -3,7 +3,7 @@
   <title title="PRUEBA" />
   <div class="grid grid-cols-3">
     <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
-      <weekTable :content="datosTabla" :labels="labels"/>
+        <weekTable :content="datosTabla" :labels="labels"/>
     </panel>
 
     <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
@@ -28,7 +28,6 @@ import LineChart from "/components/charts/lineChart.vue";
 import jsonData from "../data.json";
 import panel from "/components/general/panel.vue";
 import title from "/components/general/title.vue";
-// import Table from "/pages/tablaprueba.vue";
 import weekTable from "/components/pages/index/weekTable.vue";
 
 export default {
@@ -38,20 +37,11 @@ export default {
     panel,
     title,
     weekTable,
-    
-    // Table,
   },
   data() {
     return {
       jsonData: jsonData,
-      // labels: ["01-1-2023", "01-2-2023", "03-1-2023", "04-1-2023", "05-1-2023", "06-1-2023", "07-1-2023"],
-      //   datosTabla: [
-      //     ["juanito", "1231", "22", "33", "12", "231"],
-      //     ["3", "784", "11", "4332", "3", "1"],
-      //     ["2", "784", "11", "4332", "3", "1"],
-      //     ["a", "784", "11", "4332", "3", "1"],
-      //     ["zxd", "784", "11", "hola que tal", "3", "1"],
-      //     ],
+
       labels: [
         "Nombre",
         "01-1-2023",
@@ -77,56 +67,10 @@ export default {
         ["Cardano", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2],
         ["Shiba INU", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.3],
       ],
-      tablesettings: {
-        data: [], // Tus datos de la tabla
-        limit: 5,
-        search: "",
-        selected: [],
-        sortBy: "status",
-        sortType: "asc",
-        setting: {
-    checkbox: true,
-    limitOption: [
-      {
-        label: "5",
-        value: 5,
-      },
-      {
-        label: "10",
-        value: 10,
-      },
-      {
-        label: "50",
-        value: 50,
-      },
-      {
-        label: "100",
-        value: 100,
-      },
-      {
-        label: "200",
-        value: 200,
-      },
-    ],
-  },
-      }
     };
   },
 };
 </script>
 
 
-<!-- data: json=[
-{
-  date=1/1/2023,
-  btc={
-    quantity=1.2
-    valueEUR300,
 
-  },
-  ETH={
-    quantity=1.2
-    valueEUR231,
-
-  },
-}  -->

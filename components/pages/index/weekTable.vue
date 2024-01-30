@@ -1,11 +1,12 @@
 <template>
-  <div>
-    <genericTable :content="content" :labels="labels" :setting="data.setting"/>
-  </div>
+  <div class="custom-table-container" :style="{ height: tableHeight + 'px' }">
+      <genericTable :content="content" :labels="labels" :setting="data.setting" class="custom-table"  />
+    </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import genericTable from "@/components/genericTable.vue";
 
 
@@ -86,6 +87,38 @@ const datatableHook = (arg: any) => {
 onMounted(() => {
   data.value.data = resultTransformed;
 });
+const tableHeight = computed(() => {
+  const rowHeight = 100; // Ajusta la altura de cada fila según tu diseño
+  const limit = 5; // Obtén el límite de elementos por página
+  return limit * rowHeight;
+});
 
 </script>
-st
+<style>
+  /* Estilo para la tabla */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color: gray;
+  }
+
+  /* Estilo para las celdas de la tabla */
+  .custom-table td, .custom-table th {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+  }
+  
+
+  /* Estilo para las filas impares */
+  .custom-table tr:nth-child(odd) {
+    background-color: #f2f2f2;
+  }
+
+  /* Estilo para el encabezado de la tabla */
+  .custom-table th {
+    background-color: #4CAF50;
+    color: white;
+  }
+</style>
