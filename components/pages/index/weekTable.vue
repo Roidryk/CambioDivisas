@@ -7,6 +7,7 @@
 <script setup lang="ts">
 import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
+import DataTable from "@/components/genericTable.vue";
 
 
 const props = defineProps(['content', 'labels']);

@@ -4,7 +4,7 @@
     <TwDatatableClient
       class="!dark:text-gray-200"
       v-model:search="data.search"
-      v-model:limit="setting.limit"
+      v-model:limit="data.limit"
       v-model:selected="data.selected"
       v-model:sort-by="data.sortBy"
       v-model:sort-type="data.sortType"

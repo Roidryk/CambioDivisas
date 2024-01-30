@@ -7,7 +7,7 @@
       
 
       <!-- <Table :content="datosTabla" :labels="labels" /> -->
-      <DataTable :content="datosTabla" :labels="labels" style="color: black;"/>
+      <GenericTable :content="datosTabla" :labels="labels" setting="data.setting" style="color: black;"/>
     </panel>
 
     <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
@@ -33,7 +33,7 @@ import jsonData from "../data.json";
 import panel from "/components/general/panel.vue";
 import title from "/components/general/title.vue";
 // import Table from "/pages/tablaprueba.vue";
-import DataTable from "/components/pages/index/weekTable.vue";
+import GenericTable from "/components/pages/index/weekTable.vue";
 
 export default {
   components: {
@@ -41,7 +41,7 @@ export default {
     LineChart,
     panel,
     title,
-    DataTable,
+    GenericTable,
     
     // Table,
   },
@@ -81,6 +81,39 @@ export default {
         ["Cardano", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2],
         ["Shiba INU", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.3],
       ],
+      tablesettings: {
+        data: [], // Tus datos de la tabla
+        limit: 5,
+        search: "",
+        selected: [],
+        sortBy: "status",
+        sortType: "asc",
+        setting: {
+    checkbox: true,
+    limitOption: [
+      {
+        label: "5",
+        value: 5,
+      },
+      {
+        label: "10",
+        value: 10,
+      },
+      {
+        label: "50",
+        value: 50,
+      },
+      {
+        label: "100",
+        value: 100,
+      },
+      {
+        label: "200",
+        value: 200,
+      },
+    ],
+  },
+      }
     };
   },
 };
