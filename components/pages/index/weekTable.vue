@@ -1,13 +1,12 @@
 <template>
   <div>
-    <GenericTable :content="content" :labels="labels" :setting="data.setting"></GenericTable>
+    <genericTable :content="content" :labels="labels" :setting="data.setting"/>
   </div>
 </template>
 
 <script setup lang="ts">
-import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
-import DataTable from "@/components/genericTable.vue";
+import genericTable from "@/components/genericTable.vue";
 
 
 const props = defineProps(['content', 'labels']);

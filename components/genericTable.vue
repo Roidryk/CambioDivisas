@@ -1,16 +1,16 @@
 <template>
     <div>
-      {{ setting }}
+      
     <TwDatatableClient
       class="!dark:text-gray-200"
-      v-model:search="data.search"
-      v-model:limit="data.limit"
-      v-model:selected="data.selected"
-      v-model:sort-by="data.sortBy"
-      v-model:sort-type="data.sortType"
+      v-model:search="setting.search"
+      v-model:limit="setting.limit"
+      v-model:selected="setting.selected"
+      v-model:sort-by="setting.sortBy"
+      v-model:sort-type="setting.sortType"
       :column="data.column"
       :data="data.data"
-      :setting="data.setting"
+      :setting="setting"
       @datatable:column-hook="datatableHook"
     >
 
