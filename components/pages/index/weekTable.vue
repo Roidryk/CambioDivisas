@@ -79,10 +79,6 @@ const data = ref({
 }
 });
 
-
-
-  
-
 const datatableHook = (arg: any) => {
   arg();
 };
@@ -92,3 +88,4 @@ onMounted(() => {
 });
 
 </script>
+st
