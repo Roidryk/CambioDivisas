@@ -2,9 +2,7 @@
   <title title="PRUEBA" />
   <div class="grid grid-cols-3">
     <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
-      <p class="text-xl font-bold">TABLA 7 DIAS</p>
-
-      <DataTable :content="datosTabla" :labels="labels" />
+      <WeekTable :content="datosTabla" :labels="labels" />
 
     </panel>
 
@@ -31,7 +29,7 @@ import LineChart from "/components/charts/lineChart.vue";
 import jsonData from "../data.json";
 import panel from "/components/general/panel.vue";
 import title from "/components/general/title.vue";
-import DataTable from '/components/pages/index/weekTable.vue';
+import WeekTable from '/components/pages/index/weekTable.vue';
 
 export default {
   components: {
@@ -39,7 +37,7 @@ export default {
     LineChart,
     panel,
     title,
-    DataTable,
+    WeekTable,
   },
   data() {
     return {
