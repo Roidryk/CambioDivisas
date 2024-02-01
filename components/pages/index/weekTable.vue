@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div :style="{ height: tableHeight + 'px' }">
       <GenericTable :content="content" :labels="labels" :setting="data.setting"/>
   </div>
 </template>
@@ -65,4 +65,9 @@ onMounted(() => {
   data.value.data = resultTransformed;
 });
 
+const tableHeight = computed(() => {
+  const rowHeight = 100; // Ajusta la altura de cada fila según tu diseño
+  const limit = 5; // Obtén el límite de elementos por página
+  return limit * rowHeight;
+});
 </script>
