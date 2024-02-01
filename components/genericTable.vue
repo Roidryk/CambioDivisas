@@ -2,14 +2,14 @@
   <div>
     <TwDatatableClient
       class="!dark:text-gray-200"
-      v-model:search="data.search"
-      v-model:limit="data.limit"
-      v-model:selected="data.selected"
-      v-model:sort-by="data.sortBy"
-      v-model:sort-type="data.sortType"
+      v-model:search="setting.search"
+      v-model:limit="setting.limit"
+      v-model:selected="setting.selected"
+      v-model:sort-by="setting.sortBy"
+      v-model:sort-type="setting.sortType"
       :column="data.column"
       :data="data.data"
-      :setting="data.setting"
+      :setting="setting"
       @datatable:column-hook="datatableHook"
     >
       <template #row="{ column, data }">
@@ -35,8 +35,8 @@ import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
 
 
-const props = defineProps(['content', 'labels']);
-const { content, labels } = props;
+const props = defineProps(['content', 'labels', 'setting']);
+const { content, labels, setting} = props;
 // data, columns, config
 
 function transformData(content: string | any[]) {

@@ -1,9 +1,9 @@
 <template>
   <title title="PRUEBA" />
   <div class="grid grid-cols-3">
+    
     <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
       <WeekTable :content="datosTabla" :labels="labels" />
-
     </panel>
 
     <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">

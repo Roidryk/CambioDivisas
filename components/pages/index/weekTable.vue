@@ -1,7 +1,7 @@
 <template>
-  <div class="custom-table-container" :style="{ height: tableHeight + 'px' }">
-      <GenericTable :content="content" :labels="labels" :setting="data.setting" class="custom-table"  />
-    </div>
+  <div>
+      <GenericTable :content="content" :labels="labels" :setting="data.setting"/>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -14,7 +14,7 @@ const { content, labels } = props;
 const VARIABLE_NAME = "variable_";
 
 function transformData(content: string | any[]) {
-  
+
   let result = [];
 
   for (let i = 0; i < content.length; i++) {
@@ -64,37 +64,5 @@ const datatableHook = (arg: any) => {
 onMounted(() => {
   data.value.data = resultTransformed;
 });
-const tableHeight = computed(() => {
-  const rowHeight = 100; // Ajusta la altura de cada fila según tu diseño
-  return 5* rowHeight;
-});
 
 </script>
-<style>
-  /* Estilo para la tabla */
-  .custom-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    color: gray;
-  }
-
-  /* Estilo para las celdas de la tabla */
-  .custom-table td, .custom-table th {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: center;
-  }
-  
-
-  /* Estilo para las filas impares */
-  .custom-table tr:nth-child(odd) {
-    background-color: #f2f2f2;
-  }
-
-  /* Estilo para el encabezado de la tabla */
-  .custom-table th {
-    background-color: #4CAF50;
-    color: white;
-  }
-</style>
