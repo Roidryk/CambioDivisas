@@ -1,38 +1,12 @@
 <template>
-  <div>
-    <TwDatatableClient
-      class="!dark:text-gray-200"
-      v-model:search="data.search"
-      v-model:limit="data.limit"
-      v-model:selected="data.selected"
-      v-model:sort-by="data.sortBy"
-      v-model:sort-type="data.sortType"
-      :column="data.column"
-      :data="data.data"
-      :setting="data.setting"
-      @datatable:column-hook="datatableHook"
-    >
-      <template #row="{ column, data }">
-        <template v-if="column.field in data">
-          {{ data[column.field] }}
-        </template>
-        <template v-else-if="column.field === 'action'">
-          <div class="flex gap-2 justify-center">
-            <TwButton variant="primary" class="border border-gray-900">
-              Edit
-            </TwButton>
-            <TwButton variant="danger"> Delete </TwButton>
-          </div>
-        </template>
-      </template>
-    </TwDatatableClient>
-    <hr class="my-2 dark:border-gray-700" />
-  </div>
+  <div class="custom-table-container" :style="{ height: tableHeight + 'px' }">
+      <GenericTable :content="content" :labels="labels" :setting="data.setting" class="custom-table"  />
+    </div>
 </template>
 
 <script setup lang="ts">
-import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
+import GenericTable from "@/components/genericTable.vue";
 
 
 const props = defineProps(['content', 'labels']);
@@ -70,6 +44,7 @@ const data = ref({
     })),
   ],
   
+  setting:{
   data: [],
   limit: 5,
   search: "",
@@ -79,6 +54,7 @@ const data = ref({
   setting: {
     checkbox: false,
   },
+}
 });
 
 const datatableHook = (arg: any) => {
@@ -88,5 +64,37 @@ const datatableHook = (arg: any) => {
 onMounted(() => {
   data.value.data = resultTransformed;
 });
+const tableHeight = computed(() => {
+  const rowHeight = 100; // Ajusta la altura de cada fila según tu diseño
+  return 5* rowHeight;
+});
 
 </script>
+<style>
+  /* Estilo para la tabla */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color: gray;
+  }
+
+  /* Estilo para las celdas de la tabla */
+  .custom-table td, .custom-table th {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+  }
+  
+
+  /* Estilo para las filas impares */
+  .custom-table tr:nth-child(odd) {
+    background-color: #f2f2f2;
+  }
+
+  /* Estilo para el encabezado de la tabla */
+  .custom-table th {
+    background-color: #4CAF50;
+    color: white;
+  }
+</style>
