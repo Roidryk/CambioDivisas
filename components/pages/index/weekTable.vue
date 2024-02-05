@@ -13,27 +13,30 @@ const props = defineProps(['content', 'labels']);
 const { content, labels } = props;
 const VARIABLE_NAME = "variable_";
 
-function transformData(content: string | any[]) {
-
+function transformData(content: any[]) {
   let result = [];
 
   for (let i = 0; i < content.length; i++) {
-
     let obj = {
-      labels: "VARIABLE_NAME=" + (i + 1) 
+      Name: "VARIABLE_NAME=" + (i + 1)
     };
 
     for (let j = 0; j < content[i].length; j++) {
-
-      obj["variable_" + (j + 1)] = content[i][j];
+      if (j === 0) {
+        obj.Name = content[i][j];
+      } else {
+        obj["Date " + j] = content[i][j];
+      }
     }
+
     result.push(obj);
   }
+
   return result;
 }
 
 let resultTransformed = transformData(content);
-
+console.log(resultTransformed);
 const data = ref({
   column: [
     ...labels.map((label, index) => ({
