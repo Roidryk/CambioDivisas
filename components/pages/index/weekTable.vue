@@ -1,13 +1,11 @@
 <template>
   <div :style="{ height: tableHeight + 'px' }">
-      <GenericTable :content="content" :labels="labels" :setting="data.setting"/>
+      <GeneralTable :content="content" :labels="labels" :setting="data.setting"/>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import GenericTable from "@/components/genericTable.vue";
-
 
 const props = defineProps(['content', 'labels']);
 const { content, labels } = props;
@@ -37,6 +35,7 @@ function transformData(content: any[]) {
 
 let resultTransformed = transformData(content);
 console.log(resultTransformed);
+
 const data = ref({
   column: [
     ...labels.map((label, index) => ({
