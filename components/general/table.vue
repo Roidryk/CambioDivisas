@@ -7,7 +7,7 @@
       v-model:selected="setting.selected"
       v-model:sort-by="setting.sortBy"
       v-model:sort-type="setting.sortType"
-      :column="columns"
+      :column="data.column"
       :data="data.data"
       :setting="setting"
       @datatable:column-hook="datatableHook"
@@ -35,8 +35,8 @@ import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { ref, onMounted } from "vue";
 
 
-const props = defineProps(['content', 'labels', 'setting','columns']);
-const { content, labels, setting, clolumns} = props;
+const props = defineProps(['content', 'labels', 'setting']);
+const { content, labels, setting,} = props;
 // data, columns, config
 
 //
