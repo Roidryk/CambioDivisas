@@ -1,75 +1,54 @@
 <template>
   <div :style="{ height: tableHeight + 'px' }">
-      <GeneralTable :content="content" :labels="labels" :setting="data.setting"/>
+    <GeneralTable :transformedContent="transformedContent" :labels="labels" :setting="setting" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from 'vue';
 
+
+// Define las propiedades que se recibirán del componente padre index
 const props = defineProps(['content', 'labels']);
-const { content, labels } = props;
-const VARIABLE_NAME = "variable_";
 
-function transformData(content: any[]) {
-  let result = [];
+const transformedContent = computed(() => {
+  return transformData(props.content);
+});
 
-  for (let i = 0; i < content.length; i++) {
-    let obj = {
-      Name: "VARIABLE_NAME=" + (i + 1)
-    };
-
-    for (let j = 0; j < content[i].length; j++) {
-      if (j === 0) {
-        obj.Name = content[i][j];
-      } else {
-        obj["Date " + j] = content[i][j];
-      }
-    }
-
-    result.push(obj);
-  }
-
-  return result;
-}
-
-let resultTransformed = transformData(content);
-console.log(resultTransformed);
-
-const data = ref({
-  column: [
-    ...labels.map((label, index) => ({
-      label,
-      field: `variable_${index + 1}`,
-      width: "400px",
-      sortable: true,
-    })),
-  ],
-  
-  setting:{
-  data: [],
+const setting = ref({
   limit: 5,
-  search: "",
+  search: '',
   selected: [],
-  sortBy: "status",
-  sortType: "asc",
+  sortBy: 'status',
+  sortType: 'asc',
   setting: {
     checkbox: false,
   },
-}
 });
 
-const datatableHook = (arg: any) => {
-  arg();
-};
+// Calcula la altura de la tabla basada en el límite de elementos por página
+const tableHeight = computed(() => {
+  const rowHeight = 100;
+  const limit = setting.value.limit;
+  return limit * rowHeight;
+});
+
+// Función para transformar los datos en el formato requerido para la tabla
+function transformData(content: any[]) {
+  return content.map((item, index) => {
+    let obj: any = {
+      Name: item[0], // Asigna el nombre de la variable a la propiedad Name
+    };
+
+    for (let i = 1; i < item.length; i++) { // Comienza desde i = 1 para omitir el nombre de la variable
+      obj["Date " + i] = item[i]; // Asigna los valores de las fechas
+    }
+
+    return obj;
+  });
+}
 
 onMounted(() => {
-  data.value.data = resultTransformed;
-});
-
-const tableHeight = computed(() => {
-  const rowHeight = 100; // Ajusta la altura de cada fila según tu diseño
-  const limit = 5; // Obtén el límite de elementos por página
-  return limit * rowHeight;
+  // Aquí se realiza cualquier inicialización adicional
 });
 </script>

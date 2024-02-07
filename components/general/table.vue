@@ -7,79 +7,36 @@
       v-model:selected="setting.selected"
       v-model:sort-by="setting.sortBy"
       v-model:sort-type="setting.sortType"
-      :column="data.column"
-      :data="data.data"
-      :setting="setting"
+      :column="columns"
+      :data="transformedContent"
+      :setting="setting.setting"
       @datatable:column-hook="datatableHook"
-    >
-      <template #row="{ column, data }">
-        <template v-if="column.field in data">
-          {{ data[column.field] }}
-        </template>
-        <template v-else-if="column.field === 'action'">
-          <div class="flex gap-2 justify-center">
-            <TwButton variant="primary" class="border border-gray-900">
-              Edit
-            </TwButton>
-            <TwButton variant="danger"> Delete </TwButton>
-          </div>
-        </template>
-      </template>
-    </TwDatatableClient>
-    <hr class="my-2 dark:border-gray-700" />
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { TwDatatableClient, TwButton } from "vue3-tailwind";
-import { ref, onMounted } from "vue";
+import { TwDatatableClient } from "vue3-tailwind";
+import { defineProps, computed } from "vue";
 
+const props = defineProps(['transformedContent', 'labels', 'setting']);
+const { transformedContent, setting } = props;
 
-const props = defineProps(['content', 'labels', 'setting']);
-const { content, labels, setting,} = props;
-// data, columns, config
+// Define las columnas utilizando props
 
-//
-function transformData(content: string | any[]) {
-  
-  let result = [];
-
-  for (let i = 0; i < content.length; i++) {
-
-    let obj = {
-      labels: "VARIABLE_NAME=" + (i + 1) 
-    };
-
-    for (let j = 0; j < content[i].length; j++) {
-
-      obj["variable_" + (j + 1)] = content[i][j];
-    }
-    result.push(obj);
-  }
-  return result;
-}
-
-let resultTransformed = transformData(content);
-
-const data = ref({
-  column: [
-    ...labels.map((label, index) => ({
-      label,
-      field: `variable_${index + 1}`,
-      width: "400px",
-      sortable: true,
-    })),
-  ],
-  
-  data: [],
+const columns = computed(() => {
+  return props.labels.map((label, index) => ({
+    label,
+    field: index === 0 ? 'Name' : `Date ${index}`, // Asigna 'Name' para la primera columna y 'Date i' para las siguientes
+    width: "400px",
+    sortable: true,
+  }));
 });
-//
+
+console.log(transformedContent); // Muestra por consola los datos estructurados
+
 const datatableHook = (arg: any) => {
   arg();
 };
-
-onMounted(() => {
-  data.value.data = resultTransformed;
-});
 
 </script>
