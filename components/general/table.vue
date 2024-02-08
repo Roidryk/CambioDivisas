@@ -19,21 +19,8 @@
 import { TwDatatableClient } from "vue3-tailwind";
 import { defineProps, computed } from "vue";
 
-const props = defineProps(['transformedContent', 'labels', 'setting']);
-const { transformedContent, setting } = props;
-
-// Define las columnas utilizando props
-
-const columns = computed(() => {
-  return props.labels.map((label, index) => ({
-    label,
-    field: index === 0 ? 'Name' : `Date ${index}`, // Asigna 'Name' para la primera columna y 'Date i' para las siguientes
-    width: "400px",
-    sortable: true,
-  }));
-});
-
-console.log(transformedContent); // Muestra por consola los datos estructurados
+const props = defineProps(['transformedContent', 'labels', 'setting', 'columns']);
+const { transformedContent, setting, columns} = props;
 
 const datatableHook = (arg: any) => {
   arg();

@@ -1,6 +1,6 @@
 <template>
   <div :style="{ height: tableHeight + 'px' }">
-    <GeneralTable :transformedContent="transformedContent" :labels="labels" :setting="setting" />
+    <GeneralTable :transformedContent="transformedContent" :labels="labels" :setting="setting" :columns="columns" />
   </div>
 </template>
 
@@ -31,6 +31,17 @@ const tableHeight = computed(() => {
   const rowHeight = 100;
   const limit = setting.value.limit;
   return limit * rowHeight;
+});
+
+ // Tareas para el 09/02 label, index ; formato fecha sin 20 ; show entries y busqueda ; autentico titulo = dashboard
+
+const columns = computed(() => {
+  return props.labels.map((label, index) => ({
+    label,
+    field: index === 0 ? 'Name' : `Date ${index}`, // Asigna 'Name' para la primera columna y 'Date i' para las siguientes
+    width: "400px",
+    sortable: true,
+  }));
 });
 
 // Función para transformar los datos en el formato requerido para la tabla
