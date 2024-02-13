@@ -11,35 +11,44 @@ import { ref, computed, defineProps, onMounted } from 'vue';
 const props = defineProps(['content', 'labels']);
 
 // Define la función para cambiar el formato de las fechas
-function changeDateFormat(date: string): string {
-  const parts = date.split('-'); // Dividir la fecha en partes por '-'
+function changeDateFormat(dates: string[]): Date[] {
+  const formattedDates: Date[] = [];
 
-  // Asegurarse de que el formato de la fecha sea el esperado (dd-m-yyyy)
-  if (parts.length === 3) {
-    const day = parts[0].padStart(2, '0'); // Obtener el día, rellenando con cero a la izquierda si es necesario
-    const month = parts[1].padStart(2, '0'); // Obtener el mes, rellenando con cero a la izquierda si es necesario
-    const year = parts[2].slice(2); // Obtener los últimos dos dígitos del año
-    return `${day}-${month}-${year}`; // Devolver la fecha en el nuevo formato (dd-mm-yy)
-  } else {
-    console.error("Formato de fecha inválido. Formato esperado: 'dd-m-yyyy'.");
-    return date; // Devolver la fecha sin cambios si el formato es inválido
+  for (let i = 0; i < dates.length; i++) {
+    const dateStr = dates[i];
+
+    if (i === 0) {
+      formattedDates.push();
+      continue;
+    }
+
+    const parts = dateStr.split('-'); // Dividir la fecha en partes por '-'
+    const day = parseInt(parts[0]);
+    const month = parseInt(parts[1]) - 1; // Restamos 1 porque los meses en JavaScript van de 0 a 11
+    const year = parseInt(parts[2]);
+
+    // Crear un objeto Date con los valores obtenidos
+    const formattedDate = new Date(year, month, day);
+    formattedDates.push(formattedDate); // Añadir la fecha formateada al array
   }
+
+  return formattedDates; // Devolver el array de fechas en formato Date
 }
 
-// Aplicar la transformación de formato de fecha a las etiquetas
-const formattedLabels = computed(() => {
-  return props.labels.map((label: string) => changeDateFormat(label));
-});
-
-const transformedContent = computed(() => {
-  return transformData(props.content);
-});
+// Función para formatear la fecha en "dd-mm-yy"
+function formatDate(date: Date): string {
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear().toString().slice(-2);
+  return `${day}-${month}-${year}`;
+}
 
 // Definir las columnas de la tabla
+const formattedLabels = computed(() => changeDateFormat(props.labels));
 const columns = computed(() => {
-  return props.labels.map((label:string, index:number) => ({
-    label: formattedLabels.value[index], // Utilizar las etiquetas formateadas
-    field: index === 0 ? 'Name' : `Date ${index}`, // Asignar 'Name' para la primera columna y 'Date i' para las siguientes
+  return formattedLabels.value.map((label: Date | null, index: number) => ({
+    label: index === 0 ? 'Nombre' : label ? formatDate(label) : '', // Utilizar las etiquetas formateadas o cadena vacía para la primera columna
+    field: index === 0 ? 'Name' : `Date ${index}`,
     width: "400px",
     sortable: true,
   }));
@@ -78,6 +87,9 @@ const tableHeight = computed(() => {
   const limit = setting.value.limit;
   return limit * rowHeight;
 });
+
+// Calcular el contenido transformado de la tabla
+const transformedContent = computed(() => transformData(props.content));
 
 onMounted(() => {
   // Aquí se puede realizar cualquier inicialización adicional
