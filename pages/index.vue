@@ -73,4 +73,49 @@ export default {
 </script>
 
 
+<!-- import { defineStore } from 'pinia';
 
+// Define el store
+export const useTitleStore = defineStore({
+  id: 'title',
+  state: () => ({
+    titulo: 'Título inicial',
+  }),
+  // Define las acciones
+  actions: {
+    obtenerTitulo() {
+      return this.titulo;
+    },
+    cambiarTitulo(nuevoTitulo) {
+      this.titulo = nuevoTitulo;
+    },
+  },
+});
+<template>
+  <div>
+    <h1>{{ titulo }}</h1>
+    <input type="text" v-model="nuevoTitulo">
+    <button @click="cambiarTitulo">Cambiar Título</button>
+  </div>
+</template>
+
+<script>
+import { useTitleStore } from './store';
+
+export default {
+  setup() {
+    const titleStore = useTitleStore();
+    let nuevoTitulo = '';
+
+    const titulo = titleStore.obtenerTitulo;
+    const cambiarTitulo = () => {
+      if (nuevoTitulo.trim() !== '') {
+        titleStore.cambiarTitulo(nuevoTitulo);
+        nuevoTit
+Nuño Valencia
+10:48
+const titulo = titleStore.obtenerTitulo;
+titulo: 'Título inicial', <--- define aqui
+
+
+ -->
