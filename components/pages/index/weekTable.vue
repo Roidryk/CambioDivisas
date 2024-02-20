@@ -30,7 +30,6 @@ const columns = computed(() => formattedLabels.value.map((label: Date | null, in
   sortable: true,
 })));
 
-
 // Función para transformar los datos en el formato requerido para la tabla
 function transformData(content: any[]) {
   return content.map((item, index) => {
@@ -41,7 +40,6 @@ function transformData(content: any[]) {
     for (let i = 1; i < item.length; i++) { // Empezar desde i = 1 para omitir el nombre de la variable
       obj["Date " + i] = item[i]; // Asignar los valores de las fechas
     }
-
     return obj;
   });
 }
