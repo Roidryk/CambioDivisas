@@ -1,27 +1,35 @@
 <template>
-  <title title="PRUEBA"/>
+  <title title="PRUEBA"> </title>
   <div class="grid grid-cols-3">
+    
     <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
-      <p class="text-xl font-bold">TABLA 7 DIAS</p>
+      <WeekTable :content="datosTabla" :labels="labels" />
     </panel>
 
     <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
-      <DonutChart :chartLabels="['a', 'b', 'c']" :chartData="['10', '20', '50']"/>
+      <DonutChart
+        :chartLabels="['a', 'b', 'c']"
+        :chartData="['10', '20', '60']"
+      />
     </panel>
     
+
     <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4">
-      <LineChart :chartDataList="jsonData.lineChartDataList" :chartLabels="jsonData.chartLabels"/>
+      <LineChart
+        :chartDataList="jsonData.lineChartDataList"
+        :chartLabels="jsonData.chartLabels"
+      />
     </panel>
   </div>
 </template>
 
 <script>
-import DonutChart from '/components/charts/donut.vue';
-import LineChart from '/components/charts/lineChart.vue';
-import jsonData from '../data.json';
+import DonutChart from "/components/charts/donut.vue";
+import LineChart from "/components/charts/lineChart.vue";
+import jsonData from "../data.json";
 import panel from "/components/general/panel.vue";
 import title from "/components/general/title.vue";
-import table from "/components/general/title.vue"; 
+import WeekTable from '/components/pages/index/weekTable.vue';
 
 export default {
   components: {
@@ -29,27 +37,22 @@ export default {
     LineChart,
     panel,
     title,
+    WeekTable,
   },
   data() {
     return {
       jsonData: jsonData,
+      labels: ["Nombre", "01-1-2023", "02-1-2023", "03-1-2023", "04-1-2023", "05-1-2023", "06-1-2023", "07-1-2023"],
+      datosTabla: [
+          ["Bitcoin", 10, 0.41, 0.74, 1.23, 1.51, 1.21, 0.98 ],
+          ["Ethereum", 7.31, 0.32, 1.45, 1.26, 1.21, 1.89, 2.5]   ,
+          ["Ripple", 1.5, 1.6,  1.64, 2.41, 2.65, 2.75, 2.91] ,
+          ["Litecoin", 4, 12.3, 17.43, 32.86, 37.12, 31.5, 32.84] ,
+          ["Cardano", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1] ,
+          ["Shiba INU", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1] ,
+      ],
     };
   },
 }
 </script>
-
-<!-- data: json=[
-{
-  date=1/1/2023,
-  btc={
-    quantity=1.2
-    valueEUR300,
-
-  },
-  ETH={
-    quantity=1.2
-    valueEUR231,
-
-  },
-}  -->
 

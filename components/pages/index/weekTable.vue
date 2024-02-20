@@ -1,114 +1,72 @@
 <template>
-  <div>
-    <TwDatatableClient
-      class="!dark:text-gray-200"
-      v-model:search="data.search"
-      v-model:limit="data.limit"
-      v-model:selected="data.selected"
-      v-model:sort-by="data.sortBy"
-      v-model:sort-type="data.sortType"
-      :column="data.column"
-      :data="data.data"
-      :setting="data.setting"
-      @datatable:column-hook="datatableHook"
-    >
-      <template #row="{ column, data }">
-        <template v-if="column.field in data">
-          {{ data[column.field] }}
-        </template>
-        <template v-else-if="column.field === 'action'">
-          <div class="flex gap-2 justify-center">
-            <TwButton variant="primary" class="border border-gray-900">
-              Edit
-            </TwButton>
-            <TwButton variant="danger"> Delete </TwButton>
-          </div>
-        </template>
-      </template>
-    </TwDatatableClient>
-    <hr class="my-2 dark:border-gray-700" />
+  <div :style="{ height: tableHeight + 'px' }">
+    <GeneralTable :transformedContent="transformedContent" :labels="formattedLabels" :setting="setting" :columns="columns" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { TwDatatableClient, TwButton } from "vue3-tailwind";
-import { ref, onMounted } from "vue";
+import { ref, computed, defineProps, onMounted } from 'vue';
+import moment from 'moment';
 
-
+// Define las propiedades que se recibirán del componente padre index
 const props = defineProps(['content', 'labels']);
-const { content, labels } = props;
-const VARIABLE_NAME = "variable_";
 
-function transformData(content: string | any[]) {
-  
-  let result = [];
-
-  for (let i = 0; i < content.length; i++) {
-
-    let obj = {
-      labels: "VARIABLE_NAME=" + (i + 1) 
-    };
-
-    for (let j = 0; j < content[i].length; j++) {
-
-      obj["variable_" + (j + 1)] = content[i][j];
-    }
-    result.push(obj);
-  }
-  return result;
+// Función para cambiar el formato de las fechas
+function changeDateFormat(dates: string[]): Date[] {
+  return dates.map(dateStr => moment(dateStr, 'DD-MM-YYYY').toDate());
 }
 
-let resultTransformed = transformData(content);
+// Función para formatear la fecha en "dd-mm-yy"
+function formatDate(date: Date): string {
+  return moment(date).format('DD-MM-YY');
+}
 
-const data = ref({
-  column: [
-    ...labels.map((label, index) => ({
-      label,
-      field: `variable_${index + 1}`,
-      width: "400px",
-      sortable: true,
-    })),
-  ],
-  
-  data: [],
+// Definir las columnas de la tabla
+const formattedLabels = computed(() => changeDateFormat(props.labels));
+const columns = computed(() => formattedLabels.value.map((label: Date | null, index: number) => ({
+  label: index === 0 ? 'Nombre' : label ? formatDate(label) : '',
+  field: index === 0 ? 'Name' : `Date ${index}`,
+  width: "400px",
+  sortable: true,
+})));
+
+// Función para transformar los datos en el formato requerido para la tabla
+function transformData(content: any[]) {
+  return content.map((item, index) => {
+    let obj: any = {
+      Name: item[0], // Asignar el nombre de la variable a la propiedad Name
+    };
+
+    for (let i = 1; i < item.length; i++) { // Empezar desde i = 1 para omitir el nombre de la variable
+      obj["Date " + i] = item[i]; // Asignar los valores de las fechas
+    }
+    return obj;
+  });
+}
+
+// Inicializar el objeto de configuración
+const setting = ref({
   limit: 5,
-  search: "",
+  search: '',
   selected: [],
-  sortBy: "status",
-  sortType: "asc",
+  sortBy: 'status',
+  sortType: 'asc',
   setting: {
-    checkbox: true,
-    limitOption: [
-      {
-        label: "5",
-        value: 5,
-      },
-      {
-        label: "10",
-        value: 10,
-      },
-      {
-        label: "50",
-        value: 50,
-      },
-      {
-        label: "100",
-        value: 100,
-      },
-      {
-        label: "200",
-        value: 200,
-      },
-    ],
+    checkbox: false,
   },
 });
 
-const datatableHook = (arg: any) => {
-  arg();
-};
-
-onMounted(() => {
-  data.value.data = resultTransformed;
+// Calcular la altura de la tabla basada en el límite de elementos por página
+const tableHeight = computed(() => {
+  const rowHeight = 100;
+  const limit = setting.value.limit;
+  return limit * rowHeight;
 });
 
+// Calcular el contenido transformado de la tabla
+const transformedContent = computed(() => transformData(props.content));
+
+onMounted(() => {
+  // Aquí se puede realizar cualquier inicialización adicional
+});
 </script>
