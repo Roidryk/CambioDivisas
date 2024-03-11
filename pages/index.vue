@@ -1,47 +1,57 @@
-
 <template>
-  <title title="PRUEBA" />
-  <div class="grid grid-cols-3">
-    <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
-        <weekTable :content="datosTabla" :labels="labels"/>
-    </panel>
+  <div>
+    <h1 class="text-2xl font-bold">{{ pageTitle }}</h1>
+    
+    <div class="grid grid-cols-3">
+      <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
+        <weekTable :content="datosTabla" :labels="labels" />
+      </panel>
 
-    <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
-      <DonutChart
-        :chartLabels="['a', 'b', 'c']"
-        :chartData="['10', '20', '60']"
-      />
-    </panel>
+      <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
+        <DonutChart :chartLabels="['a', 'b', 'c']" :chartData="['10', '20', '60']" />
+      </panel>
 
-    <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4">
-      <LineChart
-        :chartDataList="jsonData.lineChartDataList"
-        :chartLabels="jsonData.chartLabels"
-      />
-    </panel>
+      <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4">
+        <LineChart :chartDataList="jsonData.lineChartDataList" :chartLabels="jsonData.chartLabels" />
+      </panel>
+    </div>
   </div>
 </template>
 
+<!-- https://pinia.vuejs.org/core-concepts/state.html -->
+
 <script>
-import DonutChart from "/components/charts/donut.vue";
-import LineChart from "/components/charts/lineChart.vue";
+import { ref, onMounted } from "vue";
+import DonutChart from "~/components/charts/donut.vue";
+import LineChart from "~/components/charts/lineChart.vue";
 import jsonData from "../data.json";
-import panel from "/components/general/panel.vue";
-import title from "/components/general/title.vue";
-import weekTable from "/components/pages/index/weekTable.vue";
+import panel from "~/components/general/panel.vue";
+import weekTable from "~/components/pages/index/weekTable.vue";
+
+import { useTitleStore } from "@/store/index";
 
 export default {
   components: {
     DonutChart,
     LineChart,
     panel,
-    title,
     weekTable,
   },
+
+  setup() {
+    const pageTitle = ref("Dashboard");
+    const titleStore = useTitleStore();
+
+    onMounted(() => {
+      titleStore.setPageTitle("Dashboard"); // Establece el título usando el store
+    });
+
+    return { pageTitle };
+  },
+
   data() {
     return {
       jsonData: jsonData,
-
       labels: [
         "Nombre",
         "01-1-2023",
@@ -71,51 +81,3 @@ export default {
   },
 };
 </script>
-
-
-<!-- import { defineStore } from 'pinia';
-
-// Define el store
-export const useTitleStore = defineStore({
-  id: 'title',
-  state: () => ({
-    titulo: 'Título inicial',
-  }),
-  // Define las acciones
-  actions: {
-    obtenerTitulo() {
-      return this.titulo;
-    },
-    cambiarTitulo(nuevoTitulo) {
-      this.titulo = nuevoTitulo;
-    },
-  },
-});
-<template>
-  <div>
-    <h1>{{ titulo }}</h1>
-    <input type="text" v-model="nuevoTitulo">
-    <button @click="cambiarTitulo">Cambiar Título</button>
-  </div>
-</template>
-
-<script>
-import { useTitleStore } from './store';
-
-export default {
-  setup() {
-    const titleStore = useTitleStore();
-    let nuevoTitulo = '';
-
-    const titulo = titleStore.obtenerTitulo;
-    const cambiarTitulo = () => {
-      if (nuevoTitulo.trim() !== '') {
-        titleStore.cambiarTitulo(nuevoTitulo);
-        nuevoTit
-Nuño Valencia
-10:48
-const titulo = titleStore.obtenerTitulo;
-titulo: 'Título inicial', <--- define aqui
-
-
- -->

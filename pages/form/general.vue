@@ -11,6 +11,12 @@ import {
 } from "vue3-tailwind";
 import { useFormExample } from "@/store/formExample";
 const formExample = useFormExample();
+import { useTitleStore } from "@/store/index"; // Importa el store de Pinia
+
+const titleStore = useTitleStore(); // Obtén la instancia del store
+
+// Cambia el título
+titleStore.setPageTitle("FORM");
 </script>
 
 <template>
