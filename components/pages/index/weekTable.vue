@@ -70,3 +70,11 @@ onMounted(() => {
   // Aquí se puede realizar cualquier inicialización adicional
 });
 </script>
+<style>
+/* Estilo para el encabezado de la tabla */
+.custom-table th {
+  font-size: 10px;
+  text-align: left;
+}
+</style>
+

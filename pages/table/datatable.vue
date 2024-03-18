@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import type { DatatableColumn, DatatableData, TwButton, TwDatatableServer } from "vue3-tailwind";
+
+import type {
+  DatatableColumn,
+  DatatableData,
+  TwButton,
+  TwDatatableServer,
+} from "vue3-tailwind";
+
 
 const data = ref({
   column: [
@@ -73,7 +80,12 @@ const fetchData = async () => {
   const baseUrl = "https://api.coingecko.com/api/v3/coins/markets";
   const ids = ["bitcoin", "ethereum", "ripple", "litecoin", "cardano"];
   const response = await fetch(
-    `${baseUrl}?vs_currency=usd&ids=${ids.join(",")}&order=market_cap_desc&per_page=${data.value.limit}&page=${data.value.offset / data.value.limit + 1}`
+    `${baseUrl}?vs_currency=usd&ids=${ids.join(
+      ","
+    )}&order=market_cap_desc&per_page=${data.value.limit}&page=${
+      data.value.offset / data.value.limit + 1
+    }`
+
   );
   const responseJson = await response.json();
   return {
@@ -92,11 +104,14 @@ const sortClick = (event: any) => {
   const sortBy = data.value.sortBy;
   const sortType = data.value.sortType;
   const sortByNew = event;
-  const sortTypeNew = event === sortBy ? (sortType === 'asc' ? 'desc' : 'asc') : 'asc';
+  const sortTypeNew =
+    event === sortBy ? (sortType === "asc" ? "desc" : "asc") : "asc";
+
   data.value = { ...data.value, sortBy: sortByNew, sortType: sortTypeNew };
 };
 </script>
 
 <template>
-  <!-- ... tu código existente ... -->
+  <h1>holaaaaaa</h1>
 </template>
+

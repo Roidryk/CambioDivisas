@@ -3,6 +3,12 @@ import { useToast, TwFeather, TwToast } from "vue3-tailwind";
 import title from "@/components/general/title.vue";
 const { toasts } = useToast();
 const cookieDark = useCookie('dark-mode')
+
+import { useTitleStore } from "@/store/index"; // Importa el store de Pinia
+
+const titleStore = useTitleStore(); // Obtén la instancia del store
+
+const pageTitle = titleStore.getPageTitle; // Obtiene el título del store
 </script>
 
 <template>
@@ -21,7 +27,7 @@ const cookieDark = useCookie('dark-mode')
           >
             <div class="p-4 bg-gray-100 dark:bg-gray-900 h-full rounded-3xl">
               <title header="PRUEBA" /> 
-              <h1>Autentico Titulo</h1>
+              <h1 class="text-2xl font-bold">{{ pageTitle }}</h1>
               <slot />
             </div>
           </div>

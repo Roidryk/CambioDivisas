@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { TwDatatableClient, TwButton } from "vue3-tailwind";
 import { onMounted, ref } from "vue";
+import { useTitleStore } from "@/store/index"; // Importa el store de Pinia
+
+const titleStore = useTitleStore(); // Obtén la instancia del store
+
+// Cambia el título
+titleStore.setPageTitle("SIMPLE");
+
+
+
+
 const data = ref({
   column: [
     {
@@ -71,6 +81,9 @@ onMounted(() => {
     .then((json) => {
       data.value.data = json.products;
     });
+  
+  // Importa y ejecuta index.js dinámicamente
+  
 });
 </script>
 
@@ -131,3 +144,5 @@ onMounted(() => {
     </div>
   </div>
 </template>
+
+
