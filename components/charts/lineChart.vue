@@ -41,7 +41,7 @@
         };
   
         const options = {
-          responsive: false,
+          responsive: true,
           
           scales: {
             x: {
