@@ -1,8 +1,8 @@
 <template>
   <div :class="tailwindClass">
-    <h2> {{ titlePanel }} </h2>
-    <div class="p-2 rounded-lg bg-white dark:bg-gray-800 shadow flex justify-between gap-2 h-full">
-      <div class="from-gray-600 to-gray-900 rounded-lg p-2 flex items-center justify-center px-4">
+    <div class="p-2 rounded-lg bg-white dark:bg-gray-800 shadow flex flex-col justify-between gap-2 h-full">
+      <h2 class="font-medium mb-2"> {{ titlePanel }} </h2>
+      <div class="flex-grow justify-center items-center">
         <slot></slot>
       </div>
     </div>

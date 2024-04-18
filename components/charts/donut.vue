@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="flex max-h-96 justify-center">
     <canvas ref="donutChart"></canvas>
   </div>
 </template>
