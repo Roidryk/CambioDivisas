@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <canvas ref="donutChart"></canvas>
+  <div class="w-full h-full flex justify-center md:items-center sm:items-end">
+    <canvas ref="donutChart" class="w-full h-auto p-9" style="max-width: 600px; max-height: 600px;"></canvas>
   </div>
 </template>
 

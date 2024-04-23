@@ -2,11 +2,11 @@
   <title title="PRUEBA"> </title>
   <div class="grid grid-cols-3">
     
-    <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4">
+    <panel tailwind-class="sm:col-span-3 md:col-span-2 lg:col-span-2 p-4" :titlePanel="titlePanel">
       <WeekTable :content="datosTabla" :labels="labels" />
     </panel>
 
-    <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
+    <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4" :titlePanel="titlePanel">
       <DonutChart
         :chartLabels="['a', 'b', 'c']"
         :chartData="['10', '20', '60']"
@@ -14,7 +14,7 @@
     </panel>
     
 
-    <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4">
+    <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4" :titlePanel="titlePanel">
       <LineChart
         :chartDataList="jsonData.lineChartDataList"
         :chartLabels="jsonData.chartLabels"
@@ -52,6 +52,7 @@ const datosTabla = ref([
     ["Shiba INU", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1]
 ]);
 
+const titlePanel = ref('Example title panel');
 // setup() {
 //   const pageTitle = ref("Dashboard");
 //   // const titleStore = useTitleStore();

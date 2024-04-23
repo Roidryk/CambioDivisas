@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="w-full">
       <canvas ref="lineChart" style="width: 100%; height: 450px;" ></canvas>
     </div>
   </template>
@@ -41,7 +41,7 @@
         };
   
         const options = {
-          responsive: false,
+          responsive: true,
           
           scales: {
             x: {
