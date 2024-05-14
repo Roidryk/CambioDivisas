@@ -21,6 +21,30 @@
       />
     </panel>
   </div>
+  <div class="grid grid-cols-3">
+    <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-2 p-4">
+      <barras 
+        :barDatas="barDatas" 
+        :barColors="barColors" 
+        :chartLabels="jsonData.chartLabels"
+      />
+    </panel>
+    
+    <panel tailwind-class="sm:col-span-3 md:col-span-1 lg:col-span-1 p-4">
+      <DonutChart
+        :chartLabels="['a', 'b', 'c']"
+        :chartData="['10', '20', '60']"
+      />
+    </panel>
+    
+
+    <panel tailwind-class="sm:col-span-3 md:col-span-3 lg:col-span-3 p-4">
+      <LineChart
+        :chartDataList="jsonData.lineChartDataList"
+        :chartLabels="jsonData.chartLabels"
+      />
+    </panel>
+  </div>  
 </template>
 
 <!-- https://pinia.vuejs.org/core-concepts/state.html -->
@@ -32,6 +56,7 @@ import LineChart from "@/components/charts/lineChart.vue";
 import jsonData from "../data.json";
 import panel from "@/components/general/panel.vue";
 import title from "@/components/general/title.vue";
+import barras from "@/components/charts/barChart.vue";
 import WeekTable from '@/components/pages/index/weekTable.vue';
 
 import { useTitleStore } from "@/store/index"; // Importa el store de Pinia
@@ -51,7 +76,15 @@ const datosTabla = ref([
     ["Cardano", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1],
     ["Shiba INU", 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1]
 ]);
-
+const barDatas = [
+  ['Coinbase:Bitcoin', [15, 10, 30], [18, 20, 25]],
+  ['Binance:Etherum', [20, 25, 35], [20, 25, 30]],
+  ['Huobi:Cardano', [22, 27, 18], []] 
+];
+const barColors = [
+  ['#0000FF', '#FFFF00','#00FF00'], 
+  [ '#2271b3',' #ffa420'] 
+];
 const titlePanel = ref('Example title panel');
 // setup() {
 //   const pageTitle = ref("Dashboard");
